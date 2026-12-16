@@ -11,8 +11,7 @@ describe("My First Test", () => {
       name: "DevDaysOnline"
     };
 
-    cy.server();
-    cy.route("/security/user2", user);
+    cy.intercept("GET", "/security/user2", user);
     cy.visit("/");
     cy.contains("h2", "DevDaysOnline");
   });
@@ -23,13 +22,12 @@ describe("My First Test", () => {
   });
 
   it("Should display name of user from request", () => {
-    cy.server();
-    cy.route("GET", "/security/user2").as("data");
+    cy.intercept("GET", "/security/user2").as("data");
 
     cy.visit("/");
 
-    cy.wait("@data").then(({ responseJSON }) => {
-      return cy.contains("h2", responseJSON.name);
+    cy.wait("@data").then(({ response }) => {
+      return cy.contains("h2", response.body.name);
     });
   });
 

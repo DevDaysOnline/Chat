@@ -1,5 +1,0 @@
-{
-  "pluginsFile": "tests/e2e/plugins/index.js",
-  "baseUrl": "https://localhost:5002/",
-  "experimentalFetchPolyfill": true
-}
